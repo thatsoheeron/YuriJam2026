@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bgu2rm2brvh0p"]
 
 [ext_resource type="Script" uid="uid://pypct3weq2g3" path="res://Scenes/background.gd" id="1_sn1xx"]
+[ext_resource type="Texture2D" uid="uid://r6rwx83p42nn" path="res://Assets/2d_lights_and_shadows_neutral_point_light.webp" id="2_pojwb"]
 
 [sub_resource type="Animation" id="Animation_pojwb"]
 length = 0.001
@@ -56,6 +57,21 @@ _data = {
 
 [node name="Node2D" type="Node2D" unique_id=876450871]
 script = ExtResource("1_sn1xx")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1824581383]
+position = Vector2(-8.999985, -7)
+scale = Vector2(0.5155938, 0.5155938)
+color = Color(1, 1, 1, 0.78431374)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1768599431]
+position = Vector2(488.00003, -113)
+scale = Vector2(4.6484375, 4.6484375)
+color = Color(1, 1, 1, 0.7058824)
+energy = 0.3
+shadow_enabled = true
+shadow_filter = 2
+texture = ExtResource("2_pojwb")
+texture_scale = 1.5
 
 [node name="Bottom_Background" type="TextureRect" parent="." unique_id=2077457237]
 offset_left = -7.9999847

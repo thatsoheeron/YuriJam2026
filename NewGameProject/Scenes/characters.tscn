@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://de5qxpeu8g5wb" path="res://Scenes/characters.gd" id="1_hs1m0"]
 [ext_resource type="Texture2D" uid="uid://jcphoag73674" path="res://Assets/CustomerHappy.png" id="1_uwqtg"]
+[ext_resource type="Shader" uid="uid://byatoao28ijtc" path="res://Assets/dropshadow.gdshader" id="2_5l00s"]
 [ext_resource type="Texture2D" uid="uid://cko0u2dqmtgot" path="res://Assets/FemContent.png" id="2_pf2oa"]
 [ext_resource type="Texture2D" uid="uid://c7p8sl3dehedc" path="res://Assets/FemContentBlink1.png" id="3_hbw4s"]
 [ext_resource type="Texture2D" uid="uid://3nn2l1h4grk5" path="res://Assets/CustomerMad.png" id="3_sxmeh"]
@@ -16,6 +17,14 @@
 [ext_resource type="Texture2D" uid="uid://io1bif71nhib" path="res://Assets/CustomerMad_green.png" id="10_6fgi3"]
 [ext_resource type="Texture2D" uid="uid://bsjeuih455vj3" path="res://Assets/CustomerNeutral_green.png" id="11_tyi0s"]
 [ext_resource type="Texture2D" uid="uid://2e5v1eufc7qh" path="res://Assets/CustomerSad_green.png" id="12_gy5yi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wwnb7"]
+shader = ExtResource("2_5l00s")
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_intensity = 0.749999983236
+shader_parameter/shadow_distance = 50.0
+shader_parameter/shadow_angle = 180.00000855
+shader_parameter/shadow_softness = 4.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_aw5qw"]
 animations = [{
@@ -90,6 +99,18 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wwnb7"]
+cull_mode = 1
+polygon = PackedVector2Array(-10.5, -1286.1, -10.5, -1281.9, -80.69995, -1274, -83.400024, -1274, -184.40002, -1234, -188.29999, -1234, -243.40002, -1185, -246.29999, -1185, -306.3, -1081, -308.8, -1081, -339.8, -982, -345.7, -982, -331.59998, -911.2, -353.5, -736.6, -424.5, -451.19995, -498.09998, -390, -503.3, -390, -536.9, -258.90002, -647.4, -188, -652.7, -188, -683.7, -144, -693.4, -144, -664.8, -59.099976, -685.5, -10, -685.5, -3.9000244, -642.4, 59.80005, -810.6, 289, -814.4, 289, -825.4, 335, -828.9, 335, -823.6, 486.69995, -866.6, 572, -874, 572, -857.5, 646.19995, -857.5, 653, -835.2, 676.19995, -918.1, 774, -926.4, 774, -888.5, 993.1001, -888.5, 998.30005, -873.5, 1029.3, -873.5, 1033.7, -814.8, 1082, -801.3, 1122.2, -807.5, 1148.8, -807.5, 1155.7, -799.7, 1162.2, -830.5, 1182.6001, -830.5, 1195.2, -809.9, 1224.6001, -819.5, 1254.3999, -819.5, 1264.2, -797.3, 1271.6001, -792.1, 1408, -771.9, 1408, -766.7, 1289.5, -750, 1282.1001, -728.8, 1313, -716.2, 1313, -690.2, 1275, -681.2, 1275, -695.5, 1205.8999, -695.5, 1199.8999, -706.4, 1194.3, -726.7, 1208.8999, -747.3, 1204, -762, 1204, -754.8, 1236.3999, -767.4, 1229.8999, -773.5, 1180, -773.5, 1178.3999, -760.5, 1137.5, -760.5, 1135.1001, -647.5, 982, -641, 982, -644.5, 912.5, -644.5, 911.80005, -601.5, 691, -601.5, 689.30005, -558.6, 634, -552.6, 634, -546.7, 584.8999, -452, 476, -448.7, 476, -410.7, 381, -407.5, 381, -398.5, 294.5, -398.5, 291.69995, -381.90002, 248, -381.09998, 248, -367.59998, 338.40002, -391.3, 368, -394.90002, 368, -425, 468, -429.3, 468, -425.5, 517.80005, -478.2, 608, -480.40002, 608, -555.4, 805, -557.6, 805, -589.6, 954, -592.5, 954, -592.5, 1034.1001, -579.8, 1043.3999, -591.5, 1065, -597.3, 1065, -580.5, 1291.7, -580.5, 1302.2, -535.5, 1482.2, -535.5, 1493, 275.90002, 1493, 317.90002, 1447, 320.40002, 1447, 400.30005, 1304, 402.80005, 1304, 489.80005, 1028, 492.30005, 1028, 524.84106, 817.0206, 524.84106, 660.1095, 384.16187, 400.3943, 362.51904, 378.75134, 297.5901, 275.9474, 303.00098, 194.78638, 362.51904, 319.23328, 373.34033, 378.75134, 562.71606, 725.0382, 628.6, 817.30005, 574.5, 939.8999, 574.5, 947.30005, 589.5, 1003.3999, 589.5, 1010.8999, 602.9, 1015.8999, 598.5, 1025.8999, 598.5, 1036.1001, 618.19995, 1050.3, 628.5, 1135, 628.5, 1146.5, 645.30005, 1149.2, 679.69995, 1045.8, 680.19995, 1045.7, 690.19995, 1068.8999, 687.5, 1125.8, 687.5, 1128, 640.5, 1246.1001, 640.5, 1257.3999, 652.1, 1262.8, 712.69995, 1211.6001, 750.19995, 1209, 756.19995, 1209, 869.19995, 1073, 873.1, 1073, 900.5, 974.3999, 900.5, 969.69995, 858.80005, 806.19995, 868.5, 690.3999, 868.5, 680.1001, 824.9, 656.30005, 858.5, 499.09998, 858.5, 485.59998, 836.30005, 481.69995, 691.69995, 257.09998, 616.30005, 64.80005, 628.1, 22, 636.80005, 22, 604.80005, -50.5, 616.5, -161.5, 616.5, -168.69995, 526.5, -222.09998, 537.1, -221.80005, 538.5, -257.80005, 538.5, -261.59998, 430.19995, -457.59998, 350.59998, -700.1, 323.5, -913.1, 334.90002, -938, 340.5, -938, 335.5, -990.9, 335.5, -997.9, 311.5, -1024, 311.5, -1058.3, 284.5, -1114.3, 284.5, -1117.3, 226.5, -1194.4, 226.5, -1197.7, 129.5, -1255.7, 129.5, -1259.3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5l00s"]
+shader = ExtResource("2_5l00s")
+shader_parameter/shadow_color = Color(0, 0, 0, 0.6)
+shader_parameter/shadow_intensity = 0.749999983236
+shader_parameter/shadow_distance = 50.0
+shader_parameter/shadow_angle = 58.9470027999825
+shader_parameter/shadow_softness = 4.0
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_c4m2p"]
 animations = [{
 "frames": [{
@@ -162,6 +183,14 @@ animations = [{
 "name": &"sad",
 "speed": 5.0
 }]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2hl6l"]
+shader = ExtResource("2_5l00s")
+shader_parameter/shadow_color = Color(0, 0, 0, 0.6)
+shader_parameter/shadow_intensity = 0.749999983236
+shader_parameter/shadow_distance = 50.0
+shader_parameter/shadow_angle = 58.9470027999825
+shader_parameter/shadow_softness = 4.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_uwqtg"]
 animations = [{
@@ -262,6 +291,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(-270, 270)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [180.00000855]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5l00s"]
 _data = {
@@ -294,6 +335,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(250, 270), Vector2(230, 270), Vector2(500, 270), Vector2(480, 270)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8, 1),
+"transitions": PackedFloat32Array(0.5, -2, -2, 2),
+"update": 0,
+"values": [160.0000076, 180.00000855, 110.000005225, 90.000004275]
+}
 
 [sub_resource type="Animation" id="Animation_m3khh"]
 resource_name = "left_move_right"
@@ -320,6 +373,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(0.5, -2, -2, 2),
 "update": 0,
 "values": [Vector2(250, 270), Vector2(230, 270), Vector2(730, 270), Vector2(710, 270)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8, 1),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1),
+"update": 0,
+"values": [160.0000076, 200.0000095, 0.0, 20.00000095]
 }
 
 [sub_resource type="Animation" id="Animation_2hl6l"]
@@ -348,6 +413,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [180.00000855, 160.0000076]
+}
 
 [sub_resource type="Animation" id="Animation_oqigk"]
 resource_name = "left_slideoff_mid"
@@ -374,6 +451,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [90.000004275, 70.000003325, 180.00000855]
 }
 
 [sub_resource type="Animation" id="Animation_r3dss"]
@@ -402,6 +491,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [20.00000095, 0.0, 180.00000855]
+}
 
 [sub_resource type="Animation" id="Animation_50663"]
 resource_name = "left_slideon_left"
@@ -428,6 +529,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(0.5, -2, 2),
 "update": 0,
 "values": [Vector2(-270, 270), Vector2(270, 270), Vector2(250, 270)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [180.00000855, 160.0000076, 180.00000855]
 }
 
 [sub_resource type="Animation" id="Animation_t8wt8"]
@@ -456,6 +569,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(-270, 270), Vector2(500, 270), Vector2(480, 270)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [180.00000855, 70.000003325, 90.000004275]
+}
 
 [sub_resource type="Animation" id="Animation_6fgi3"]
 resource_name = "left_slideon_right"
@@ -482,6 +607,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(0.5, -2, 2),
 "update": 0,
 "values": [Vector2(-270, 270), Vector2(730, 270), Vector2(710, 270)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [180.00000855, 0.0, 20.00000095]
 }
 
 [sub_resource type="Animation" id="Animation_cn1iq"]
@@ -510,6 +647,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(480, 270), Vector2(500, 270), Vector2(230, 270), Vector2(250, 270)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [90.000004275, 70.000003325, 180.00000855, 160.0000076]
+}
 
 [sub_resource type="Animation" id="Animation_hsset"]
 resource_name = "mid_move_right"
@@ -536,6 +685,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(0.5, -2, -2, 2),
 "update": 0,
 "values": [Vector2(480, 270), Vector2(460, 270), Vector2(730, 270), Vector2(710, 270)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [90.000004275, 110.000005225, 0.0, 20.00000095]
 }
 
 [sub_resource type="Animation" id="Animation_cssk4"]
@@ -564,6 +725,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(710, 270), Vector2(730, 270), Vector2(230, 270), Vector2(250, 270)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [20.000000949999986, 0.0, 180.00000855, 160.0000076]
+}
 
 [sub_resource type="Animation" id="Animation_acyci"]
 resource_name = "right_move_mid"
@@ -590,6 +763,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(0.5, -2, -2, 2),
 "update": 0,
 "values": [Vector2(710, 270), Vector2(730, 270), Vector2(460, 270), Vector2(480, 270)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [20.00000095, 0.0, 70.000003325, 90.000004275]
 }
 
 [sub_resource type="Animation" id="Animation_tyi0s"]
@@ -618,6 +803,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [160.0000076, 180.00000855, 0.0]
+}
 
 [sub_resource type="Animation" id="Animation_gy5yi"]
 resource_name = "right_slideoff_mid"
@@ -644,6 +841,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [90.000004275, 110.000005225, 0.0]
 }
 
 [sub_resource type="Animation" id="Animation_m2yr1"]
@@ -672,6 +881,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 20.00000095, 0.0]
+}
 
 [sub_resource type="Animation" id="Animation_7iq6a"]
 resource_name = "right_slideon_left"
@@ -698,6 +919,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(0.5, -2, 2),
 "update": 0,
 "values": [Vector2(1100, 270), Vector2(230, 270), Vector2(250, 270)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 180.00000855, 160.0000076]
 }
 
 [sub_resource type="Animation" id="Animation_cx7vy"]
@@ -726,6 +959,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(1100, 270), Vector2(460, 270), Vector2(480, 270)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 110.000005225, 90.000004275]
+}
 
 [sub_resource type="Animation" id="Animation_l35eo"]
 resource_name = "right_slideon_right"
@@ -752,6 +997,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(0.5, -2, 2),
 "update": 0,
 "values": [Vector2(1100, 270), Vector2(690, 270), Vector2(710, 270)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("one_char:material:shader_parameter/shadow_angle")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 20.00000095, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m3khh"]
@@ -1861,14 +2118,20 @@ script = ExtResource("1_hs1m0")
 
 [node name="one_char" type="AnimatedSprite2D" parent="." unique_id=950702932]
 modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_wwnb7")
 position = Vector2(-270, 270)
 scale = Vector2(0.18481785, 0.18481785)
 sprite_frames = SubResource("SpriteFrames_aw5qw")
 animation = &"FemContent"
 frame_progress = 0.5995643
 
+[node name="one_occlusion" type="LightOccluder2D" parent="one_char" unique_id=1344104110]
+occluder = SubResource("OccluderPolygon2D_wwnb7")
+sdf_collision = false
+
 [node name="two_char" type="AnimatedSprite2D" parent="." unique_id=30753400]
 modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_5l00s")
 position = Vector2(-270, 270)
 scale = Vector2(0.185, 0.185)
 sprite_frames = SubResource("SpriteFrames_c4m2p")
@@ -1876,6 +2139,7 @@ animation = &"FemContent"
 
 [node name="three_char" type="AnimatedSprite2D" parent="." unique_id=1296293467]
 modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_2hl6l")
 position = Vector2(-270, 270)
 scale = Vector2(0.185, 0.185)
 sprite_frames = SubResource("SpriteFrames_uwqtg")

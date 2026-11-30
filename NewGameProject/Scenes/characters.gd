@@ -6,6 +6,7 @@ extends Node2D
 @onready var one_sprite = $one_char
 @onready var two_sprite = $two_char
 @onready var three_sprite = $three_char
+@onready var one_occulsion = $one_char/one_occlusion
 
 var char_pos_string = ["left", "mid", "right"]
 var twochar_pos = ["left", "right", "ends"]
@@ -54,9 +55,13 @@ func flip_char(character: String):
 	if (character == "one"):
 		if (characterone_flipped == false):
 			one_sprite.flip_h = true
+			one_occulsion.scale.x = -1
+			one_occulsion.occluder.cull_mode = 2
 			characterone_flipped = true
 		elif (characterone_flipped == true):
 			one_sprite.flip_h = false
+			one_occulsion.scale.x = 1
+			one_occulsion.occluder.cull_mode = 1
 			characterone_flipped = false
 	elif (character == "two"):
 		if (charactertwo_flipped == false):
